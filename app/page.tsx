@@ -231,21 +231,6 @@ export default function Home() {
                   <p className="text-gray-300 mb-6">
                     Pronto para dar vida à sua visão de jogo? Vamos discutir seu próximo projeto!
                   </p>
-                  
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3">
-                      <GithubIcon className="w-6 h-6 text-purple-400" />
-                      <span className="text-gray-300">github.com/roberto-gamedev</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <DiscordIcon className="w-6 h-6 text-purple-400" />
-                      <span className="text-gray-300">Roberto#1234</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <TwitterIcon className="w-6 h-6 text-purple-400" />
-                      <span className="text-gray-300">@roberto_dev</span>
-                    </div>
-                  </div>
                 </div>
                 
                 <div>

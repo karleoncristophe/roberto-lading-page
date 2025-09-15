@@ -4,6 +4,7 @@ import {
   NavbarBrand,
   NavbarItem,
 } from "@heroui/navbar";
+import { Button } from "@heroui/button";
 import NextLink from "next/link";
 import Image from "next/image";
 
@@ -31,6 +32,20 @@ export const Navbar = () => {
 
       <NavbarContent justify="end">
         <NavbarItem>
+          <Button
+            as="a"
+            href="https://wa.me/5538933006918?text=Olá! Gostaria de conversar sobre um projeto."
+            target="_blank"
+            rel="noopener noreferrer"
+            color="success"
+            variant="flat"
+            size="sm"
+            startContent={<span className="text-lg">💬</span>}
+            className="bg-green-500/20 text-green-300 border border-green-400/30 hover:bg-green-500/30"
+            aria-label="Entrar em contato via WhatsApp"
+          >
+            WhatsApp
+          </Button>
         </NavbarItem>
       </NavbarContent>
     </HeroUINavbar>
