@@ -68,7 +68,7 @@ export const metadata: Metadata = {
         url: "/background.png",
         width: 1200,
         height: 630,
-        alt: "Roberto GameDev - Desenvolvedor Full-Stack",
+        alt: "Roberto GameDev - Desenvolvedor Full-Stack trabalhando em projetos de jogos e desenvolvimento web",
       },
     ],
   },

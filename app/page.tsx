@@ -217,7 +217,7 @@ export default function Home() {
       <Divider className="bg-gradient-to-r from-transparent via-pink-500 to-transparent" />
 
       {/* Contact Section */}
-      <section className="py-20 px-6">
+      {/* <section className="py-20 px-6">
         <div className="container mx-auto max-w-4xl">
           <h2 className="text-4xl font-bold text-center text-white mb-12">
             💬 Vamos Conversar
@@ -240,13 +240,13 @@ export default function Home() {
             </CardBody>
           </Card>
       </div>
-    </section>
+    </section> */}
 
       {/* Footer */}
       <footer className="py-8 px-6 border-t border-gray-700">
         <div className="container mx-auto text-center">
           <p className="text-gray-400">
-            © 2024 Roberto GameDev. Criando aventuras digitais com paixão e código. 🎮✨
+            © {new Date().getFullYear()} Roberto GameDev. Criando aventuras digitais com paixão e código. 🎮✨
           </p>
         </div>
       </footer>
