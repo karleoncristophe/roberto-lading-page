@@ -5,8 +5,7 @@ import {
   NavbarItem,
 } from "@heroui/navbar";
 import NextLink from "next/link";
-
-import { Logo } from "@/components/icons";
+import Image from "next/image";
 
 export const Navbar = () => {
   return (
@@ -17,9 +16,15 @@ export const Navbar = () => {
     >
       <NavbarContent justify="start">
         <NavbarBrand as="li" className="gap-3 max-w-fit">
-          <NextLink className="flex justify-start items-center gap-1" href="/">
-            <Logo />
-            <p className="font-bold text-white">ACME</p>
+          <NextLink className="flex justify-start items-center gap-3" href="/">
+            <Image
+              src="/logo.jpeg"
+              alt="Roberto GameDev Logo"
+              width={60}
+              height={60}
+              className="rounded-lg"
+            />
+            <p className="font-bold text-white">Roberto GameDev</p>
           </NextLink>
         </NavbarBrand>
       </NavbarContent>
