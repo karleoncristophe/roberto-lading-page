@@ -1,7 +1,5 @@
-"use client";
 
 import { Button } from "@heroui/button";
-import { GithubIcon } from "@/components/icons";
 
 export const DynamicButtons = () => {
   return (

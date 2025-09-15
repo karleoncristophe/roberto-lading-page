@@ -9,7 +9,6 @@ import {
 } from "@/components/icons";
 import { ContactForm } from "@/components/contact-form";
 import { DynamicButtons } from "@/components/dynamic-buttons";
-import { ClientWrapper } from "@/components/client-wrapper";
 
 export default function Home() {
 
@@ -107,17 +106,12 @@ export default function Home() {
   ];
 
   return (
-    <ClientWrapper>
     <div className="min-h-screen bg-gray-900">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
         {/* Subtle Background Pattern */}
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            backgroundRepeat: 'repeat',
-            animation: 'float 20s ease-in-out infinite'
-          }} />
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0 bg-gray-800/20" />
         </div>
         
         {/* Main Content */}
@@ -296,12 +290,11 @@ export default function Home() {
       <footer className="py-8 px-6 border-t border-gray-700">
         <div className="container mx-auto text-center">
           <p className="text-gray-400">
-            © {new Date().getFullYear()} Roberto GameDev. Criando aventuras digitais com paixão e código. 🎮✨
+            © 2024 Roberto GameDev. Criando aventuras digitais com paixão e código. 🎮✨
           </p>
         </div>
       </footer>
 
     </div>
-    </ClientWrapper>
   );
 }
