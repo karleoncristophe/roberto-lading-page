@@ -79,11 +79,6 @@ export const ProjectTabs = ({ projects }: ProjectTabsProps) => {
       content: projects
     },
     {
-      key: "games", 
-      title: "🎮 Games",
-      content: projects.filter(p => p.type === "Game")
-    },
-    {
       key: "websites",
       title: "🌐 Websites", 
       content: projects.filter(p => p.type === "Website")
@@ -92,6 +87,16 @@ export const ProjectTabs = ({ projects }: ProjectTabsProps) => {
       key: "backend",
       title: "⚙️ Backend",
       content: projects.filter(p => p.type === "Backend")
+    },
+    {
+      key: "mobile",
+      title: "📱 Mobile",
+      content: projects.filter(p => p.type === "Mobile")
+    },
+    {
+      key: "games", 
+      title: "🎮 Games",
+      content: projects.filter(p => p.type === "Game")
     }
   ];
 

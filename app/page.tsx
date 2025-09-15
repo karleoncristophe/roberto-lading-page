@@ -1,10 +1,7 @@
 import { Card, CardBody, CardHeader } from "@heroui/card";
-import { Accordion, AccordionItem } from "@heroui/accordion";
 import { Chip } from "@heroui/chip";
-import { Badge } from "@heroui/badge";
 import { Progress } from "@heroui/progress";
 import { Divider } from "@heroui/divider";
-import { Avatar } from "@heroui/avatar";
 import { 
   GithubIcon,
   DiscordIcon,
@@ -19,69 +16,79 @@ export default function Home() {
 
   const skills = [
     {
-      category: "Game Development",
-      icon: "🎮",
-      items: [
-        { name: "Unity 3D", level: 95 },
-        { name: "C# Programming", level: 90 },
-        { name: "Game Design", level: 85 },
-        { name: "2D/3D Art", level: 80 },
-        { name: "Audio Design", level: 75 }
-      ]
-    },
-    {
-      category: "Web Development",
+      category: "Frontend Development",
       icon: "🌐",
       items: [
-        { name: "React/Next.js", level: 95 },
-        { name: "TypeScript", level: 90 },
-        { name: "Node.js", level: 85 },
-        { name: "PostgreSQL", level: 80 },
-        { name: "MongoDB", level: 75 }
+        { name: "React", level: 95 },
+        { name: "Next.js", level: 90 },
+        { name: "Vite.js", level: 85 },
+        { name: "React Native", level: 80 },
+        { name: "TypeScript", level: 90 }
       ]
     },
     {
       category: "Backend Development",
       icon: "⚙️",
       items: [
-        { name: "REST APIs", level: 90 },
+        { name: "Node.js", level: 95 },
+        { name: "NestJS", level: 90 },
+        { name: "REST API", level: 95 },
         { name: "GraphQL", level: 85 },
-        { name: "Microservices", level: 80 },
-        { name: "Docker", level: 85 },
-        { name: "AWS/Cloud", level: 75 }
+        { name: "Firebase", level: 80 }
+      ]
+    },
+    {
+      category: "Database & Game Dev",
+      icon: "🎮",
+      items: [
+        { name: "MongoDB", level: 90 },
+        { name: "Unity 3D", level: 85 },
+        { name: "C# Programming", level: 80 },
+        { name: "Game Design", level: 75 },
+        { name: "Mobile Development", level: 80 }
       ]
     }
   ];
 
   const projects = [
     {
-      id: "game1",
-      title: "Epic Adventure Quest",
-      type: "Game",
-      description: "A 3D RPG adventure game built with Unity featuring stunning graphics and immersive gameplay.",
-      tech: ["Unity", "C#", "Blender", "Photoshop"],
-      image: "🎯",
-      status: "Completed",
-      link: "#"
-    },
-    {
       id: "web1", 
-      title: "Gaming Community Platform",
+      title: "Modern Web Application",
       type: "Website",
-      description: "Full-stack gaming community platform with real-time chat, tournaments, and user profiles.",
-      tech: ["Next.js", "TypeScript", "PostgreSQL", "Socket.io"],
-      image: "🏆",
+      description: "Full-stack web application built with Next.js and React, featuring modern UI/UX and real-time functionality.",
+      tech: ["Next.js", "React", "TypeScript", "Firebase"],
+      image: "🌐",
       status: "Live",
       link: "#"
     },
     {
       id: "api1",
-      title: "Game Stats API",
+      title: "REST API & GraphQL Service",
       type: "Backend",
-      description: "High-performance REST API for gaming statistics and leaderboards with real-time updates.",
-      tech: ["Node.js", "Express", "MongoDB", "Redis"],
-      image: "📊",
+      description: "High-performance backend service with both REST API and GraphQL endpoints, built with NestJS and Node.js.",
+      tech: ["NestJS", "Node.js", "MongoDB", "GraphQL"],
+      image: "⚙️",
       status: "Maintained",
+      link: "#"
+    },
+    {
+      id: "mobile1",
+      title: "Cross-Platform Mobile App",
+      type: "Mobile",
+      description: "React Native mobile application with Firebase integration, providing seamless user experience across platforms.",
+      tech: ["React Native", "Firebase", "TypeScript", "Node.js"],
+      image: "📱",
+      status: "Completed",
+      link: "#"
+    },
+    {
+      id: "game1",
+      title: "Unity 3D Adventure Game",
+      type: "Game",
+      description: "Immersive 3D adventure game developed with Unity and C#, featuring dynamic gameplay and stunning visuals.",
+      tech: ["Unity", "C#", "Blender", "Photoshop"],
+      image: "🎮",
+      status: "Completed",
       link: "#"
     }
   ];
@@ -91,89 +98,62 @@ export default function Home() {
     <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: 'url(/background.png)',
-          }}
-        />
+        {/* Animated Background Pattern */}
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900" />
+          <div className="absolute inset-0" style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+            backgroundRepeat: 'repeat',
+            animation: 'float 20s ease-in-out infinite'
+          }} />
+        </div>
         
-        {/* Dark Overlay for better text readability */}
-        <div className="absolute inset-0 bg-black/40" />
-        
-        {/* Content */}
+        {/* Main Content */}
         <div className="relative container mx-auto px-6 text-center z-10">
-          <div className="max-w-4xl mx-auto">
-            {/* Avatar with enhanced styling */}
-            <div className="mb-8">
-              <Avatar
-                isBordered
-                color="secondary"
-                size="lg"
-                className="w-32 h-32 mx-auto shadow-2xl border-4 border-purple-400/50"
-                src="https://i.pravatar.cc/150?u=game-dev"
-              />
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            {/* Left Side - Text Content */}
+            <div className="text-left lg:text-center">
+              {/* Main Title */}
+              <h1 className="text-6xl lg:text-8xl font-bold mb-6 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent leading-tight">
+                Roberto
+                <br />
+                <span className="text-4xl lg:text-6xl">GameDev</span>
+              </h1>
+              
+              {/* Subtitle */}
+              <p className="text-xl lg:text-2xl text-white mb-8 font-medium leading-relaxed">
+                🌐 Frontend Developer | ⚙️ Backend Engineer | 📱 Mobile Developer | 🎮 Game Developer
+              </p>
+              
+              {/* Description */}
+              <p className="text-lg text-gray-300 mb-10 max-w-2xl leading-relaxed">
+                Specialized in modern web development with React, Next.js, and Vite.js. 
+                Expert in backend services with Node.js, NestJS, REST APIs, and GraphQL. 
+                Also experienced in mobile development with React Native and game development with Unity.
+              </p>
+              
+              {/* Action Buttons */}
+              <div className="flex flex-wrap justify-center lg:justify-start gap-6">
+                <DynamicButtons />
+              </div>
             </div>
             
-            {/* Main Title */}
-            <h1 className="text-7xl font-bold mb-6 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent drop-shadow-2xl">
-              Roberto GameDev
-            </h1>
-            
-            {/* Subtitle */}
-            <p className="text-2xl text-white mb-8 max-w-3xl mx-auto font-medium drop-shadow-lg">
-              🎮 Game Developer | 🌐 Full-Stack Developer | ⚙️ Backend Engineer
-            </p>
-            
-            {/* Skills Chips */}
-            <div className="flex flex-wrap justify-center gap-4 mb-12">
-              <Chip 
-                color="primary" 
-                variant="flat" 
-                size="lg"
-                className="backdrop-blur-sm bg-purple-500/20 text-white border border-purple-400/30"
-              >
-                Unity Expert
-              </Chip>
-              <Chip 
-                color="secondary" 
-                variant="flat" 
-                size="lg"
-                className="backdrop-blur-sm bg-blue-500/20 text-white border border-blue-400/30"
-              >
-                React Master
-              </Chip>
-              <Chip 
-                color="success" 
-                variant="flat" 
-                size="lg"
-                className="backdrop-blur-sm bg-green-500/20 text-white border border-green-400/30"
-              >
-                API Builder
-              </Chip>
-              <Chip 
-                color="warning" 
-                variant="flat" 
-                size="lg"
-                className="backdrop-blur-sm bg-yellow-500/20 text-white border border-yellow-400/30"
-              >
-                Game Designer
-              </Chip>
-            </div>
-            
-            {/* Action Buttons */}
-            <div className="flex flex-wrap justify-center gap-6">
-              <DynamicButtons />
+            {/* Right Side - Developer Illustration */}
+            <div className="relative flex justify-center lg:justify-end">
+              <div className="relative">
+                {/* Main Image */}
+                <img 
+                  src="/background.png" 
+                  alt="Roberto - Game Developer working on projects"
+                  className="w-full max-w-md lg:max-w-lg h-auto drop-shadow-2xl rounded-2xl"
+                />
+                
+              </div>
             </div>
           </div>
         </div>
         
-        {/* Floating Elements for extra gaming feel */}
-        <div className="absolute top-20 left-10 text-6xl opacity-20 animate-pulse" aria-hidden="true">🎮</div>
-        <div className="absolute top-40 right-16 text-5xl opacity-20 animate-bounce" aria-hidden="true">⚡</div>
-        <div className="absolute bottom-32 left-20 text-4xl opacity-20 animate-pulse" aria-hidden="true">🚀</div>
-        <div className="absolute bottom-20 right-10 text-5xl opacity-20 animate-bounce" aria-hidden="true">💻</div>
       </section>
 
       <Divider className="bg-gradient-to-r from-transparent via-purple-500 to-transparent" />
