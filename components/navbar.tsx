@@ -13,7 +13,7 @@ export const Navbar = () => {
     <HeroUINavbar 
       maxWidth="xl" 
       position="sticky" 
-      className="bg-gradient-to-r from-purple-900 via-blue-900 to-indigo-900 backdrop-blur-sm border-b border-purple-500/20"
+      className="bg-gray-900/95 backdrop-blur-sm border-b border-gray-700/50"
     >
       <NavbarContent justify="start">
         <NavbarBrand as="li" className="gap-3 max-w-fit">

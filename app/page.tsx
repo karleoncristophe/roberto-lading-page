@@ -8,7 +8,6 @@ import {
   TwitterIcon
 } from "@/components/icons";
 import { ContactForm } from "@/components/contact-form";
-import { ProjectTabs } from "@/components/project-tabs";
 import { DynamicButtons } from "@/components/dynamic-buttons";
 import { ClientWrapper } from "@/components/client-wrapper";
 
@@ -52,55 +51,68 @@ export default function Home() {
 
   const projects = [
     {
-      id: "web1", 
-      title: "Aplicação Web Moderna",
+      id: "ecommerce", 
+      title: "E-Commerce Gaming",
       type: "Website",
-      description: "Aplicação web full-stack construída com Next.js e React, com interface moderna e funcionalidade em tempo real.",
-      tech: ["Next.js", "React", "TypeScript", "Firebase"],
-      image: "🌐",
-      status: "Ativo",
-      link: "#"
+      description: "Plataforma de e-commerce especializada em produtos gaming com carrinho, pagamentos e sistema de reviews integrado.",
+      tech: ["Next.js", "TypeScript", "Stripe", "PostgreSQL"],
+      image: "🛒",
+      category: "E-commerce"
     },
     {
-      id: "api1",
-      title: "Serviço REST API & GraphQL",
-      type: "Backend",
-      description: "Serviço backend de alta performance com endpoints REST API e GraphQL, construído com NestJS e Node.js.",
-      tech: ["NestJS", "Node.js", "MongoDB", "GraphQL"],
-      image: "⚙️",
-      status: "Mantido",
-      link: "#"
+      id: "dashboard",
+      title: "Dashboard Analytics",
+      type: "Website",
+      description: "Dashboard em tempo real para análise de dados com gráficos interativos, filtros avançados e exportação de relatórios.",
+      tech: ["React", "Chart.js", "Node.js", "MongoDB"],
+      image: "📊",
+      category: "Analytics"
     },
     {
-      id: "mobile1",
-      title: "App Mobile Multiplataforma",
-      type: "Mobile",
-      description: "Aplicação mobile React Native com integração Firebase, proporcionando experiência perfeita entre plataformas.",
-      tech: ["React Native", "Firebase", "TypeScript", "Node.js"],
-      image: "📱",
-      status: "Concluído",
-      link: "#"
-    },
-    {
-      id: "game1",
-      title: "Jogo de Aventura Unity 3D",
+      id: "racing",
+      title: "Arcade de Corrida",
       type: "Game",
-      description: "Jogo de aventura 3D imersivo desenvolvido com Unity e C#, com jogabilidade dinâmica e visuais impressionantes.",
-      tech: ["Unity", "C#", "Blender", "Photoshop"],
-      image: "🎮",
-      status: "Concluído",
-      link: "#"
-    }
+      description: "Jogo de corrida arcade com física realista, múltiplas pistas e sistema de ranking online para competições.",
+      tech: ["Unity", "C#", "Photon", "PlayFab"],
+      image: "🏎️",
+      category: "Arcade"
+    },
+    {
+      id: "school",
+      title: "App Escolar",
+      type: "Mobile",
+      description: "Aplicativo completo para escola com agenda de aulas, notas, comunicação entre pais e professores.",
+      tech: ["React Native", "Firebase", "Node.js", "MongoDB"],
+      image: "🎓",
+      category: "Education"
+    },
+    {
+      id: "fashion",
+      title: "App de Moda",
+      type: "Mobile",
+      description: "Aplicativo de moda com catálogo de roupas, filtros avançados, wishlist e sistema de recomendações.",
+      tech: ["React Native", "TypeScript", "Firebase", "Stripe"],
+      image: "👗",
+      category: "Fashion"
+    },
+    {
+      id: "landing",
+      title: "Landing Pages",
+      type: "Website",
+      description: "Landing pages responsivas e otimizadas para conversão com animações, formulários e integração com CRM.",
+      tech: ["Next.js", "Framer Motion", "TypeScript", "Vercel"],
+      image: "🚀",
+      category: "Marketing"
+    },
   ];
 
   return (
     <ClientWrapper>
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
+    <div className="min-h-screen bg-gray-900">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Animated Background Pattern */}
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900" />
+        {/* Subtle Background Pattern */}
+        <div className="absolute inset-0 opacity-20">
           <div className="absolute inset-0" style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
             backgroundRepeat: 'repeat',
@@ -117,8 +129,6 @@ export default function Home() {
               {/* Main Title */}
               <h1 className="text-6xl lg:text-8xl font-bold mb-6 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent leading-tight">
                 Roberto
-                <br />
-                <span className="text-4xl lg:text-6xl">GameDev</span>
               </h1>
               
               {/* Subtitle */}
@@ -210,7 +220,47 @@ export default function Home() {
             🚀 Projetos em Destaque
           </h2>
           
-          <ProjectTabs projects={projects} />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map((project) => (
+              <Card key={project.id} className="bg-gray-800/50 backdrop-blur-sm border-gray-700 hover:bg-gray-800/70 transition-all duration-300">
+                <CardHeader className="flex flex-col items-start gap-3">
+                  <div className="flex items-center gap-3 w-full">
+                    <span className="text-4xl">{project.image}</span>
+                    <div className="flex-1">
+                      <h3 className="text-lg font-bold text-white">{project.title}</h3>
+                      <div className="flex gap-2 mt-1">
+                        <Chip 
+                          size="sm" 
+                          color={project.type === "Game" ? "primary" : project.type === "Website" ? "secondary" : project.type === "Mobile" ? "success" : "default"}
+                          variant="flat"
+                        >
+                          {project.type}
+                        </Chip>
+                        <Chip 
+                          size="sm" 
+                          color="default" 
+                          variant="bordered"
+                        >
+                          {project.category}
+                        </Chip>
+                      </div>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardBody className="pt-0">
+                  <p className="text-gray-300 mb-4 leading-relaxed">{project.description}</p>
+                  
+                  <div className="flex flex-wrap gap-2">
+                    {project.tech.map((tech, index) => (
+                      <Chip key={index} size="sm" variant="dot" color="warning">
+                        {tech}
+                      </Chip>
+                    ))}
+                  </div>
+                </CardBody>
+              </Card>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -16,6 +16,8 @@ interface Project {
   image: string;
   status: string;
   link: string;
+  featured?: boolean;
+  category: string;
 }
 
 interface ProjectTabsProps {
@@ -24,24 +26,40 @@ interface ProjectTabsProps {
 
 export const ProjectTabs = ({ projects }: ProjectTabsProps) => {
   const renderProjectCard = (project: Project) => (
-    <Card key={project.id} className="bg-gray-800/50 backdrop-blur-sm border-gray-700">
+    <Card key={project.id} className="bg-gray-800/50 backdrop-blur-sm border-gray-700 hover:bg-gray-800/70 transition-all duration-300">
       <CardHeader className="flex flex-col items-start gap-3">
-        <div className="flex items-center gap-3">
-          <span className="text-3xl">{project.image}</span>
-          <div>
-            <h3 className="text-lg font-bold text-white">{project.title}</h3>
-            <Chip 
-              size="sm" 
-              color={project.type === "Game" ? "primary" : project.type === "Website" ? "secondary" : "success"}
-              variant="flat"
-            >
-              {project.type}
-            </Chip>
+        <div className="flex items-center gap-3 w-full">
+          <span className="text-4xl">{project.image}</span>
+          <div className="flex-1">
+            <div className="flex items-center gap-2 mb-1">
+              <h3 className="text-lg font-bold text-white">{project.title}</h3>
+              {project.featured && (
+                <Chip size="sm" color="warning" variant="flat">
+                  ⭐ Destaque
+                </Chip>
+              )}
+            </div>
+            <div className="flex gap-2">
+              <Chip 
+                size="sm" 
+                color={project.type === "Game" ? "primary" : project.type === "Website" ? "secondary" : project.type === "Mobile" ? "success" : "default"}
+                variant="flat"
+              >
+                {project.type}
+              </Chip>
+              <Chip 
+                size="sm" 
+                color="default" 
+                variant="bordered"
+              >
+                {project.category}
+              </Chip>
+            </div>
           </div>
         </div>
       </CardHeader>
-      <CardBody>
-        <p className="text-gray-300 mb-4">{project.description}</p>
+      <CardBody className="pt-0">
+        <p className="text-gray-300 mb-4 leading-relaxed">{project.description}</p>
         
         <div className="flex flex-wrap gap-2 mb-4">
           {project.tech.map((tech, index) => (
@@ -53,7 +71,12 @@ export const ProjectTabs = ({ projects }: ProjectTabsProps) => {
         
         <div className="flex items-center justify-between">
           <Badge 
-            color={project.status === "Completed" ? "success" : project.status === "Live" ? "primary" : "warning"}
+            color={
+              project.status === "Ativo" ? "success" : 
+              project.status === "Concluído" ? "primary" : 
+              project.status === "Desenvolvimento" ? "warning" : 
+              project.status === "Beta" ? "secondary" : "default"
+            }
             variant="flat"
           >
             {project.status}
@@ -65,7 +88,7 @@ export const ProjectTabs = ({ projects }: ProjectTabsProps) => {
             startContent={<span>👁️</span>}
             aria-label={`Ver projeto ${project.title}`}
           >
-            Ver
+            Ver Projeto
           </Button>
         </div>
       </CardBody>
@@ -77,6 +100,11 @@ export const ProjectTabs = ({ projects }: ProjectTabsProps) => {
       key: "all",
       title: "Todos os Projetos",
       content: projects
+    },
+    {
+      key: "featured",
+      title: "⭐ Destaques",
+      content: projects.filter(p => p.featured)
     },
     {
       key: "websites",
