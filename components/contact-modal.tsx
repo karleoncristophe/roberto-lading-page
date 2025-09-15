@@ -27,16 +27,19 @@ export const ContactModal = ({ isOpen, onOpenChange }: ContactModalProps) => {
                   label="Name"
                   placeholder="Your name"
                   variant="bordered"
+                  aria-label="Enter your name"
                 />
                 <Input
                   label="Email"
                   placeholder="your@email.com"
                   variant="bordered"
+                  aria-label="Enter your email address"
                 />
                 <Select
                   label="Project Type"
                   placeholder="What can I help you with?"
                   variant="bordered"
+                  aria-label="Select the type of project"
                   items={[
                     { key: "game", label: "🎮 Game Development" },
                     { key: "web", label: "🌐 Web Development" },
@@ -51,6 +54,7 @@ export const ContactModal = ({ isOpen, onOpenChange }: ContactModalProps) => {
                   placeholder="Tell me about your project..."
                   variant="bordered"
                   minRows={3}
+                  aria-label="Enter your project details"
                 />
               </div>
             </ModalBody>

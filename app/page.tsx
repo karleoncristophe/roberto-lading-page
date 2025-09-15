@@ -90,40 +90,90 @@ export default function Home() {
     <ClientWrapper>
     <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
       {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <div className="w-full h-full" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            backgroundRepeat: 'repeat'
-          }}></div>
+      <section className="relative min-h-screen flex items-center overflow-hidden">
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: 'url(/background.png)',
+          }}
+        />
+        
+        {/* Dark Overlay for better text readability */}
+        <div className="absolute inset-0 bg-black/40" />
+        
+        {/* Content */}
+        <div className="relative container mx-auto px-6 text-center z-10">
+          <div className="max-w-4xl mx-auto">
+            {/* Avatar with enhanced styling */}
+            <div className="mb-8">
+              <Avatar
+                isBordered
+                color="secondary"
+                size="lg"
+                className="w-32 h-32 mx-auto shadow-2xl border-4 border-purple-400/50"
+                src="https://i.pravatar.cc/150?u=game-dev"
+              />
+            </div>
+            
+            {/* Main Title */}
+            <h1 className="text-7xl font-bold mb-6 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent drop-shadow-2xl">
+              Roberto GameDev
+            </h1>
+            
+            {/* Subtitle */}
+            <p className="text-2xl text-white mb-8 max-w-3xl mx-auto font-medium drop-shadow-lg">
+              🎮 Game Developer | 🌐 Full-Stack Developer | ⚙️ Backend Engineer
+            </p>
+            
+            {/* Skills Chips */}
+            <div className="flex flex-wrap justify-center gap-4 mb-12">
+              <Chip 
+                color="primary" 
+                variant="flat" 
+                size="lg"
+                className="backdrop-blur-sm bg-purple-500/20 text-white border border-purple-400/30"
+              >
+                Unity Expert
+              </Chip>
+              <Chip 
+                color="secondary" 
+                variant="flat" 
+                size="lg"
+                className="backdrop-blur-sm bg-blue-500/20 text-white border border-blue-400/30"
+              >
+                React Master
+              </Chip>
+              <Chip 
+                color="success" 
+                variant="flat" 
+                size="lg"
+                className="backdrop-blur-sm bg-green-500/20 text-white border border-green-400/30"
+              >
+                API Builder
+              </Chip>
+              <Chip 
+                color="warning" 
+                variant="flat" 
+                size="lg"
+                className="backdrop-blur-sm bg-yellow-500/20 text-white border border-yellow-400/30"
+              >
+                Game Designer
+              </Chip>
+            </div>
+            
+            {/* Action Buttons */}
+            <div className="flex flex-wrap justify-center gap-6">
+              <DynamicButtons />
+            </div>
+          </div>
         </div>
         
-        <div className="relative container mx-auto px-6 py-20 text-center">
-          <Avatar
-            isBordered
-            color="secondary"
-            size="lg"
-            className="w-32 h-32 mb-8 mx-auto"
-            src="https://i.pravatar.cc/150?u=game-dev"
-          />
-          
-          <h1 className="text-6xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-            Roberto GameDev
-          </h1>
-          
-          <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-            🎮 Game Developer | 🌐 Full-Stack Developer | ⚙️ Backend Engineer
-          </p>
-          
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
-            <Chip color="primary" variant="flat" size="lg">Unity Expert</Chip>
-            <Chip color="secondary" variant="flat" size="lg">React Master</Chip>
-            <Chip color="success" variant="flat" size="lg">API Builder</Chip>
-            <Chip color="warning" variant="flat" size="lg">Game Designer</Chip>
-          </div>
-          
-          <DynamicButtons />
-        </div>
+        {/* Floating Elements for extra gaming feel */}
+        <div className="absolute top-20 left-10 text-6xl opacity-20 animate-pulse" aria-hidden="true">🎮</div>
+        <div className="absolute top-40 right-16 text-5xl opacity-20 animate-bounce" aria-hidden="true">⚡</div>
+        <div className="absolute bottom-32 left-20 text-4xl opacity-20 animate-pulse" aria-hidden="true">🚀</div>
+        <div className="absolute bottom-20 right-10 text-5xl opacity-20 animate-bounce" aria-hidden="true">💻</div>
       </section>
 
       <Divider className="bg-gradient-to-r from-transparent via-purple-500 to-transparent" />
@@ -159,6 +209,7 @@ export default function Home() {
                           color={index === 0 ? "primary" : index === 1 ? "secondary" : "success"}
                           className="h-2"
                           size="sm"
+                          aria-label={`${item.name} skill level: ${item.level}%`}
                         />
                       </div>
                     ))}

@@ -63,6 +63,7 @@ export const ProjectTabs = ({ projects }: ProjectTabsProps) => {
             variant="light" 
             color="primary"
             startContent={<span>👁️</span>}
+            aria-label={`View ${project.title} project`}
           >
             View
           </Button>

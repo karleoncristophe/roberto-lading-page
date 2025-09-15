@@ -13,18 +13,21 @@ export const ContactForm = () => {
         placeholder="Your name"
         className="mb-4"
         variant="bordered"
+        aria-label="Enter your name"
       />
       <Input
         label="Email"
         placeholder="your@email.com"
         className="mb-4"
         variant="bordered"
+        aria-label="Enter your email address"
       />
       <Select
         label="Project Type"
         placeholder="Select project type"
         className="mb-4"
         variant="bordered"
+        aria-label="Select the type of project"
         items={[
           { key: "game", label: "Game Development" },
           { key: "web", label: "Web Development" },
@@ -40,6 +43,7 @@ export const ContactForm = () => {
         className="mb-4"
         variant="bordered"
         minRows={4}
+        aria-label="Enter your project message"
       />
       <Button 
         color="primary" 

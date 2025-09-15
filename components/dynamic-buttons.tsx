@@ -12,6 +12,7 @@ export const DynamicButtons = () => {
         variant="shadow"
         startContent={<span>📁</span>}
         className="bg-gradient-to-r from-purple-500 to-pink-500"
+        aria-label="View my portfolio projects"
       >
         View Projects
       </Button>
@@ -20,6 +21,7 @@ export const DynamicButtons = () => {
         size="lg"
         variant="bordered"
         className="border-purple-400 text-purple-300"
+        aria-label="Contact me for project inquiries"
       >
         Get In Touch
       </Button>
