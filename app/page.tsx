@@ -1,4 +1,4 @@
-import { Card, CardBody } from "@heroui/card";
+import { Card, CardBody, CardHeader } from "@heroui/card";
 import { Accordion, AccordionItem } from "@heroui/accordion";
 import { Chip } from "@heroui/chip";
 import { Badge } from "@heroui/badge";
@@ -128,14 +128,45 @@ export default function Home() {
 
       <Divider className="bg-gradient-to-r from-transparent via-purple-500 to-transparent" />
 
-      Skills Section
       <section className="py-20 px-6">
         <div className="container mx-auto">
           <h2 className="text-4xl font-bold text-center text-white mb-12">
             🛠️ Skills & Expertise
           </h2>
           
-        
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {skills.map((skill, index) => (
+              <Card key={index} className="bg-gray-800/50 backdrop-blur-sm border-gray-700">
+                <CardHeader className="flex flex-col items-center text-center pb-4">
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="text-4xl">{skill.icon}</span>
+                    <Chip size="sm" color={index === 0 ? "primary" : index === 1 ? "secondary" : "success"} variant="flat">
+                      {skill.items.length} skills
+                    </Chip>
+                  </div>
+                  <h3 className="text-xl font-bold text-white">{skill.category}</h3>
+                </CardHeader>
+                <CardBody className="pt-0">
+                  <div className="space-y-3">
+                    {skill.items.map((item, itemIndex) => (
+                      <div key={itemIndex} className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-gray-300 font-medium text-sm">{item.name}</span>
+                          <span className="text-xs text-gray-400">{item.level}%</span>
+                        </div>
+                        <Progress 
+                          value={item.level} 
+                          color={index === 0 ? "primary" : index === 1 ? "secondary" : "success"}
+                          className="h-2"
+                          size="sm"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </CardBody>
+              </Card>
+            ))}
+          </div>
         </div>
       </section>
 
