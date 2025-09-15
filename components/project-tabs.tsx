@@ -63,9 +63,9 @@ export const ProjectTabs = ({ projects }: ProjectTabsProps) => {
             variant="light" 
             color="primary"
             startContent={<span>👁️</span>}
-            aria-label={`View ${project.title} project`}
+            aria-label={`Ver projeto ${project.title}`}
           >
-            View
+            Ver
           </Button>
         </div>
       </CardBody>
@@ -75,7 +75,7 @@ export const ProjectTabs = ({ projects }: ProjectTabsProps) => {
   const tabItems = [
     {
       key: "all",
-      title: "All Projects",
+      title: "Todos os Projetos",
       content: projects
     },
     {
@@ -95,14 +95,14 @@ export const ProjectTabs = ({ projects }: ProjectTabsProps) => {
     },
     {
       key: "games", 
-      title: "🎮 Games",
+      title: "🎮 Jogos",
       content: projects.filter(p => p.type === "Game")
     }
   ];
 
   return (
     <Tabs 
-      aria-label="Project types" 
+      aria-label="Tipos de projetos" 
       color="secondary" 
       variant="bordered"
       className="max-w-6xl mx-auto mb-8"

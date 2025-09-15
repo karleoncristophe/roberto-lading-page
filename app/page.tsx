@@ -16,7 +16,7 @@ export default function Home() {
 
   const skills = [
     {
-      category: "Frontend Development",
+      category: "Desenvolvimento Frontend",
       icon: "🌐",
       items: [
         { name: "React", level: 95 },
@@ -27,7 +27,7 @@ export default function Home() {
       ]
     },
     {
-      category: "Backend Development",
+      category: "Desenvolvimento Backend",
       icon: "⚙️",
       items: [
         { name: "Node.js", level: 95 },
@@ -38,14 +38,14 @@ export default function Home() {
       ]
     },
     {
-      category: "Database & Game Dev",
+      category: "Banco de Dados & Jogos",
       icon: "🎮",
       items: [
         { name: "MongoDB", level: 90 },
         { name: "Unity 3D", level: 85 },
-        { name: "C# Programming", level: 80 },
-        { name: "Game Design", level: 75 },
-        { name: "Mobile Development", level: 80 }
+        { name: "Programação C#", level: 80 },
+        { name: "Design de Jogos", level: 75 },
+        { name: "Desenvolvimento Mobile", level: 80 }
       ]
     }
   ];
@@ -53,42 +53,42 @@ export default function Home() {
   const projects = [
     {
       id: "web1", 
-      title: "Modern Web Application",
+      title: "Aplicação Web Moderna",
       type: "Website",
-      description: "Full-stack web application built with Next.js and React, featuring modern UI/UX and real-time functionality.",
+      description: "Aplicação web full-stack construída com Next.js e React, com interface moderna e funcionalidade em tempo real.",
       tech: ["Next.js", "React", "TypeScript", "Firebase"],
       image: "🌐",
-      status: "Live",
+      status: "Ativo",
       link: "#"
     },
     {
       id: "api1",
-      title: "REST API & GraphQL Service",
+      title: "Serviço REST API & GraphQL",
       type: "Backend",
-      description: "High-performance backend service with both REST API and GraphQL endpoints, built with NestJS and Node.js.",
+      description: "Serviço backend de alta performance com endpoints REST API e GraphQL, construído com NestJS e Node.js.",
       tech: ["NestJS", "Node.js", "MongoDB", "GraphQL"],
       image: "⚙️",
-      status: "Maintained",
+      status: "Mantido",
       link: "#"
     },
     {
       id: "mobile1",
-      title: "Cross-Platform Mobile App",
+      title: "App Mobile Multiplataforma",
       type: "Mobile",
-      description: "React Native mobile application with Firebase integration, providing seamless user experience across platforms.",
+      description: "Aplicação mobile React Native com integração Firebase, proporcionando experiência perfeita entre plataformas.",
       tech: ["React Native", "Firebase", "TypeScript", "Node.js"],
       image: "📱",
-      status: "Completed",
+      status: "Concluído",
       link: "#"
     },
     {
       id: "game1",
-      title: "Unity 3D Adventure Game",
+      title: "Jogo de Aventura Unity 3D",
       type: "Game",
-      description: "Immersive 3D adventure game developed with Unity and C#, featuring dynamic gameplay and stunning visuals.",
+      description: "Jogo de aventura 3D imersivo desenvolvido com Unity e C#, com jogabilidade dinâmica e visuais impressionantes.",
       tech: ["Unity", "C#", "Blender", "Photoshop"],
       image: "🎮",
-      status: "Completed",
+      status: "Concluído",
       link: "#"
     }
   ];
@@ -123,14 +123,14 @@ export default function Home() {
               
               {/* Subtitle */}
               <p className="text-xl lg:text-2xl text-white mb-8 font-medium leading-relaxed">
-                🌐 Frontend Developer | ⚙️ Backend Engineer | 📱 Mobile Developer | 🎮 Game Developer
+                🌐 Desenvolvedor Frontend | ⚙️ Engenheiro Backend | 📱 Desenvolvedor Mobile | 🎮 Desenvolvedor de Jogos
               </p>
               
               {/* Description */}
               <p className="text-lg text-gray-300 mb-10 max-w-2xl leading-relaxed">
-                Specialized in modern web development with React, Next.js, and Vite.js. 
-                Expert in backend services with Node.js, NestJS, REST APIs, and GraphQL. 
-                Also experienced in mobile development with React Native and game development with Unity.
+                Especializado em desenvolvimento web moderno com React, Next.js e Vite.js. 
+                Especialista em serviços backend com Node.js, NestJS, REST APIs e GraphQL. 
+                Também experiente em desenvolvimento mobile com React Native e desenvolvimento de jogos com Unity.
               </p>
               
               {/* Action Buttons */}
@@ -145,7 +145,7 @@ export default function Home() {
                 {/* Main Image */}
                 <img 
                   src="/background.png" 
-                  alt="Roberto - Game Developer working on projects"
+                  alt="Roberto - Desenvolvedor de Jogos trabalhando em projetos"
                   className="w-full max-w-md lg:max-w-lg h-auto drop-shadow-2xl rounded-2xl"
                 />
                 
@@ -161,7 +161,7 @@ export default function Home() {
       <section className="py-20 px-6">
         <div className="container mx-auto">
           <h2 className="text-4xl font-bold text-center text-white mb-12">
-            🛠️ Skills & Expertise
+            🛠️ Habilidades & Especialidades
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
@@ -171,7 +171,7 @@ export default function Home() {
                   <div className="flex items-center gap-3 mb-3">
                     <span className="text-4xl">{skill.icon}</span>
                     <Chip size="sm" color={index === 0 ? "primary" : index === 1 ? "secondary" : "success"} variant="flat">
-                      {skill.items.length} skills
+                      {skill.items.length} habilidades
                     </Chip>
                   </div>
                   <h3 className="text-xl font-bold text-white">{skill.category}</h3>
@@ -207,7 +207,7 @@ export default function Home() {
       <section className="py-20 px-6">
         <div className="container mx-auto">
           <h2 className="text-4xl font-bold text-center text-white mb-12">
-            🚀 Featured Projects
+            🚀 Projetos em Destaque
           </h2>
           
           <ProjectTabs projects={projects} />
@@ -220,16 +220,16 @@ export default function Home() {
       <section className="py-20 px-6">
         <div className="container mx-auto max-w-4xl">
           <h2 className="text-4xl font-bold text-center text-white mb-12">
-            💬 Let's Connect
+            💬 Vamos Conversar
           </h2>
           
           <Card className="bg-gray-800/50 backdrop-blur-sm border-gray-700">
             <CardBody className="p-8">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <div>
-                  <h3 className="text-2xl font-bold text-white mb-6">Get In Touch</h3>
+                  <h3 className="text-2xl font-bold text-white mb-6">Entre em Contato</h3>
                   <p className="text-gray-300 mb-6">
-                    Ready to bring your gaming vision to life? Let's discuss your next project!
+                    Pronto para dar vida à sua visão de jogo? Vamos discutir seu próximo projeto!
                   </p>
                   
                   <div className="space-y-4">
@@ -261,7 +261,7 @@ export default function Home() {
       <footer className="py-8 px-6 border-t border-gray-700">
         <div className="container mx-auto text-center">
           <p className="text-gray-400">
-            © 2024 Roberto GameDev. Crafting digital adventures with passion and code. 🎮✨
+            © 2024 Roberto GameDev. Criando aventuras digitais com paixão e código. 🎮✨
           </p>
         </div>
       </footer>
